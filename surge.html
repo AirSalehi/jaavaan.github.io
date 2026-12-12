@@ -1,7 +1,93 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محافظ برق و چندراهی | نام فروشگاه</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#e4dfd7;color:#2a2622;font-family:Tahoma,sans-serif}a{color:#a9822f}</style></head>
-<body><h1>محافظ برق و چندراهی</h1><p>محصولات این دسته به‌زودی اضافه می‌شود.</p><a href="index.html">بازگشت به صفحه اول</a></body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#9f978c;--ink:#262220}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--wall);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9;min-height:100vh;display:flex;align-items:center}
+
+/* ستون عکس سمت چپ، با محو شدن به رنگ دیوار */
+.bg{position:fixed;top:0;left:0;height:100vh;width:min(75vh,58vw);z-index:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,#000 50%,transparent 100%);
+  mask-image:linear-gradient(to right,#000 50%,transparent 100%)}
+.frame{position:absolute;top:0;left:0;height:100%;aspect-ratio:1752/2336;isolation:isolate}
+.frame img{position:relative;z-index:0;display:block;width:100%;height:100%;
+  filter:blur(2.5px) saturate(.75) brightness(1.04)}          /* ← تار و کم‌رنگ‌کردن عکس */
+.frame::before{content:"";position:absolute;inset:0;z-index:1;background:var(--wall);opacity:.3} /* ← لایه‌ی نرم‌کننده */
+
+/* چراغ‌های نشانگر */
+.led{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:var(--on,1);
+  background:radial-gradient(circle,var(--c) 0%,transparent 68%)}
+
+main{position:relative;z-index:1;width:100%;padding:48px clamp(24px,7vw,110px);max-width:calc(100vw - min(75vh,58vw) + 120px)}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,3rem);font-weight:800}
+p{margin:0 0 28px;max-width:34ch;font-size:1.05rem}
+a{display:inline-block;padding:8px 22px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+a:hover,a:focus-visible{background:var(--ink);color:#f3eee6;outline:none}
+
+@media (max-width:800px){
+  .bg{width:100vw;-webkit-mask-image:none;mask-image:none}
+  .frame{left:50%;transform:translateX(-50%)}
+  .bg::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(243,238,230,.92) 18%,rgba(243,238,230,.35) 60%,rgba(243,238,230,0))}
+  body{align-items:flex-end}
+  main{max-width:none;padding:32px 24px 40px}
+}
+</style>
+</head>
+<body>
+<div class="bg" role="img" aria-label="محافظ برق، چندراهی و سه‌راهی">
+  <div class="frame">
+    <img src="surge-bg.jpg" alt="">
+    <div class="led" data-role="g" style="--x:73.1%;--y:15.2%;--s:9%;--c:rgba(70,255,110,.9)"></div>
+    <div class="led" data-role="y" style="--x:75.9%;--y:15.2%;--s:9%;--c:rgba(255,226,60,.9);--on:0"></div>
+    <div class="led" data-role="r" style="--x:78.8%;--y:15.2%;--s:9%;--c:rgba(255,70,55,.9);--on:0"></div>
+    <div class="led" data-role="s" style="--x:25.8%;--y:24.9%;--s:7%;--c:rgba(70,255,110,.9)"></div>
+  </div>
+</div>
+<main>
+  <h1>محافظ برق و چندراهی</h1>
+  <p>محصولات این دسته به‌زودی اضافه می‌شود.</p>
+  <a href="index.html">بازگشت به صفحه اول</a>
+</main>
+<script>
+(() => {
+  const leds = [...document.querySelectorAll('.led')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cur = leds.map(() => 0);
+  let t = 0, e = 0, lastY = scrollY, touchY = 0;
+
+  // با هر اسکرول یا لمس، چراغ سبز کم می‌شود و زرد و قرمز چشمک می‌زنند؛ با ایستادن، همه به حالت عادی (سبز) برمی‌گردند
+  const add = d => { t += d * 0.004; e = Math.min(1, e + Math.abs(d) * 0.004); };
+  addEventListener('wheel', ev => add(ev.deltaY), { passive: true });
+  addEventListener('scroll', () => { add(scrollY - lastY); lastY = scrollY; }, { passive: true });
+  addEventListener('touchstart', ev => { touchY = ev.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', ev => { const y = ev.touches[0].clientY; add(touchY - y); touchY = y; }, { passive: true });
+
+  (function loop(now) {
+    e *= 0.97;
+    leds.forEach((el, i) => {
+      if (now < i * 260) return;                                   // روشن شدن یکی‌یکی هنگام باز شدن صفحه
+      const role = el.dataset.role, breathe = 0.85 + 0.15 * Math.sin(now / 1100 + i);
+      let target = 0;
+      if (role === 'g') target = (1 - 0.85 * e) * breathe;
+      if (role === 's') target = (1 - 0.5 * e) * breathe;
+      if (role === 'y') target = e * (0.55 + 0.45 * Math.sin(t * 7));
+      if (role === 'r') target = e * (0.55 + 0.45 * Math.sin(t * 7 + Math.PI));
+      cur[i] += (target - cur[i]) * 0.12;
+      el.style.setProperty('--on', Math.max(0, cur[i]).toFixed(3));
+    });
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
 </html>
