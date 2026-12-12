@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://airsalehi.github.io/jaavaan.github.io/sitemap.xml
