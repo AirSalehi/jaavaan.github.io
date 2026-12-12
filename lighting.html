@@ -1,7 +1,99 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تجهیزات روشنایی | نام فروشگاه</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#e4dfd7;color:#2a2622;font-family:Tahoma,sans-serif}a{color:#a9822f}</style></head>
-<body><h1>تجهیزات روشنایی</h1><p>محصولات این دسته به‌زودی اضافه می‌شود.</p><a href="index.html">بازگشت به صفحه اول</a></body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#9f978c;--ink:#262220}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--wall);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9;min-height:100vh;display:flex;align-items:center}
+
+/* ستون عکس سمت چپ، با محو شدن به رنگ دیوار */
+.bg{position:fixed;top:0;left:0;height:100vh;width:min(75vh,58vw);z-index:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,#000 50%,transparent 100%);
+  mask-image:linear-gradient(to right,#000 50%,transparent 100%)}
+.frame{position:absolute;top:0;left:0;height:100%;aspect-ratio:1752/2336;isolation:isolate}
+.frame img{position:relative;z-index:0;display:block;width:100%;height:100%;
+  filter:blur(2.5px) saturate(.75) brightness(1.04)}          /* ← تار و کم‌رنگ‌کردن عکس */
+.frame::before{content:"";position:absolute;inset:0;z-index:1;background:var(--wall);opacity:.3} /* ← لایه‌ی نرم‌کننده */
+
+/* نور لامپ‌ها */
+.spot{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none}
+.spot i{position:absolute;inset:0;border-radius:50%}
+.spot .on{background:radial-gradient(circle,rgba(255,208,125,.8) 0%,rgba(255,208,125,.28) 38%,transparent 68%);
+  mix-blend-mode:screen;opacity:var(--on,1)}
+.spot .off{background:radial-gradient(circle,rgba(70,60,50,.8) 0%,rgba(70,60,50,.35) 40%,transparent 66%);
+  mix-blend-mode:multiply;opacity:var(--off,0)}
+
+main{position:relative;z-index:1;width:100%;padding:48px clamp(24px,7vw,110px);max-width:calc(100vw - min(75vh,58vw) + 120px)}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,4vw,3rem);font-weight:800}
+p{margin:0 0 28px;max-width:34ch;font-size:1.05rem}
+a{display:inline-block;padding:8px 22px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+a:hover,a:focus-visible{background:var(--ink);color:#f3eee6;outline:none}
+
+@media (max-width:800px){
+  .bg{width:100vw;-webkit-mask-image:none;mask-image:none}
+  .frame{left:50%;transform:translateX(-50%)}
+  .bg::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(243,238,230,.92) 18%,rgba(243,238,230,.35) 60%,rgba(243,238,230,0))}
+  body{align-items:flex-end}
+  main{max-width:none;padding:32px 24px 40px}
+}
+</style>
+</head>
+<body>
+<div class="bg" role="img" aria-label="لامپ‌ها و تجهیزات روشنایی">
+  <div class="frame">
+    <img src="lighting-bg.jpg" alt="">
+    <div class="spot" style="--x:24.1%;--y:33.7%;--s:40%"></div>
+    <div class="spot" style="--x:50%;--y:40.7%;--s:28%"></div>
+    <div class="spot" style="--x:69.3%;--y:17.2%;--s:36%"></div>
+    <div class="spot" style="--x:75.5%;--y:44%;--s:30%"></div>
+    <div class="spot" style="--x:26.8%;--y:57.2%;--s:46%"></div>
+    <div class="spot" style="--x:27.4%;--y:78.7%;--s:48%"></div>
+  </div>
+</div>
+<main>
+  <h1>تجهیزات روشنایی</h1>
+  <p>محصولات این دسته به‌زودی اضافه می‌شود.</p>
+  <a href="index.html">بازگشت به صفحه اول</a>
+</main>
+<script>
+(() => {
+  const spots = [...document.querySelectorAll('.spot')];
+  spots.forEach(s => s.insertAdjacentHTML('beforeend', '<i class="off"></i><i class="on"></i>'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const smooth = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  const cur = spots.map(() => 0);
+  let t = 0, e = 0, lastY = scrollY, touchY = 0;
+
+  // هر حرکت اسکرول یا لمس، لامپ‌ها را خاموش/روشن می‌کند؛ با ایستادن، همه آرام روشن می‌شوند
+  const add = d => { t += d * 0.004; e = Math.min(1, e + Math.abs(d) * 0.004); };
+  addEventListener('wheel', ev => add(ev.deltaY), { passive: true });
+  addEventListener('scroll', () => { add(scrollY - lastY); lastY = scrollY; }, { passive: true });
+  addEventListener('touchstart', ev => { touchY = ev.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', ev => { const y = ev.touches[0].clientY; add(touchY - y); touchY = y; }, { passive: true });
+
+  (function loop(now) {
+    e *= 0.97;
+    spots.forEach((s, i) => {
+      if (now < i * 220) return;                                   // روشن شدن یکی‌یکی هنگام باز شدن صفحه
+      const base = smooth(0.15, 0.45, (Math.sin(t * 1.6 + i * 1.7) + 1) / 2);
+      const target = 1 - e * (1 - base);
+      cur[i] += (target - cur[i]) * 0.08;
+      const v = cur[i] * (0.94 + 0.06 * Math.sin(now / 900 + i * 2)); // نفس‌کشیدن آرام نور
+      s.style.setProperty('--on', v.toFixed(3));
+      s.style.setProperty('--off', ((1 - cur[i]) * 0.9).toFixed(3));
+    });
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
 </html>
