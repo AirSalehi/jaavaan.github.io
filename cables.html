@@ -1,7 +1,360 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سیم و کابل | نام فروشگاه</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;text-align:center;background:#e4dfd7;color:#2a2622;font-family:Tahoma,sans-serif}a{color:#a9822f}</style></head>
-<body><h1>سیم و کابل</h1><p>محصولات این دسته به‌زودی اضافه می‌شود.</p><a href="index.html">بازگشت به صفحه اول</a></body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--wall:#9f978c;--ink:#262220}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--wall);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9;min-height:100vh}
+
+/* ستون عکس سمت چپ، با محو شدن به رنگ دیوار */
+.bg{position:fixed;top:0;left:0;height:100vh;width:min(75vh,58vw);z-index:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,#000 50%,transparent 100%);
+  mask-image:linear-gradient(to right,#000 50%,transparent 100%)}
+.frame{position:absolute;top:0;left:0;height:100%;aspect-ratio:1752/2336;isolation:isolate}
+.frame img{position:relative;z-index:0;display:block;width:100%;height:100%;
+  filter:blur(2.5px) saturate(.75) brightness(1.04)}          /* ← تار و کم‌رنگ‌کردن عکس */
+.frame::before{content:"";position:absolute;inset:0;z-index:1;background:var(--wall);opacity:.3} /* ← لایه‌ی نرم‌کننده */
+
+/* درخشش سر سیم‌های مسی */
+.spot{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none}
+.spot i{position:absolute;inset:0;border-radius:50%;mix-blend-mode:screen;opacity:var(--on,.4);
+  background:radial-gradient(circle,rgba(255,176,96,.85) 0%,rgba(255,176,96,.3) 38%,transparent 68%)}
+
+main{position:relative;z-index:1;max-width:calc(100vw - min(75vh,58vw) + 120px);padding:40px clamp(20px,5vw,80px) 90px}
+.top{max-width:760px;margin:0 auto 28px}
+h1{margin:0 0 4px;font-size:clamp(1.8rem,4vw,3rem);font-weight:800}
+.top p{margin:0;max-width:44ch}
+.feed{display:grid;gap:30px;max-width:760px;margin:0 auto}
+
+/* کارت‌های محصول: کرم روشن، شیشه‌ای و برجسته */
+.card{position:relative;border-radius:24px;padding:14px 14px 10px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(255,251,243,.78),rgba(244,236,222,.5));
+  border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
+  box-shadow:0 22px 44px -18px rgba(38,34,32,.55),0 2px 6px rgba(38,34,32,.12),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 6px rgba(120,100,70,.1);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0 0 55% 0;pointer-events:none;border-radius:24px 24px 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+.card>*{position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 52px -18px rgba(38,34,32,.6),0 2px 8px rgba(38,34,32,.14),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -2px 6px rgba(120,100,70,.1)}
+.js .card:not(.in){opacity:0;transform:translateY(22px)}
+.js .card.in{opacity:1;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+
+.c-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px}
+.c-av{width:38px;height:38px;border-radius:50%;display:grid;place-content:center;background:linear-gradient(135deg,#c79a3a,#8d6414);box-shadow:0 0 0 2px #f6efe2,0 0 0 3.5px #c79a3a}
+.c-head b{display:block;font-size:.95rem;line-height:1.3}
+.c-head small{color:#6f675e;font-size:.78rem}
+
+.c-img{width:100%;aspect-ratio:var(--ar);border-radius:16px;background:url(cables-bg.jpg) no-repeat;
+  background-size:calc(10000% / var(--w)) auto;
+  background-position:calc(var(--l) / (100 - var(--w)) * 100%) calc(var(--t) / (100 - var(--h)) * 100%);
+  box-shadow:inset 0 0 0 1px rgba(38,34,32,.08)}
+.c-text{padding:12px 6px 2px}
+.c-text h2{margin:0 0 2px;font-size:1.08rem;font-weight:800}
+.c-text p{margin:0;font-size:.93rem;color:#4a443e}
+
+.c-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:8px 12px;border-radius:99px;transition:background .2s}
+.btn:hover,.btn:focus-visible{background:rgba(38,34,32,.08);outline:none}
+.btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .25s}
+.btn .n{font-weight:600;min-width:1.2em}
+.like[aria-pressed="true"] svg{fill:#e0334c;stroke:#e0334c;animation:pop .45s}
+.like[aria-pressed="true"]{color:#c42a40}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+.c-comments{margin-top:6px;padding:12px 6px 6px;border-top:1px solid rgba(38,34,32,.1)}
+.c-comments[hidden]{display:none}
+.list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.list li{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 12px;font-size:.92rem}
+.list li b{font-size:.85rem} .list li small{color:#6f675e;margin-inline-start:8px}
+.list li p{margin:0;white-space:pre-wrap;word-break:break-word}
+.list li button{float:left;border:0;background:none;color:#8a3a3a;cursor:pointer;font:inherit;font-size:.8rem}
+.empty{color:#6f675e;font-size:.9rem}
+.cform{display:grid;gap:8px}
+.cform input,.cform textarea{width:100%;font:inherit;font-size:.92rem;color:inherit;background:rgba(255,255,255,.7);border:1px solid rgba(38,34,32,.15);border-radius:12px;padding:8px 12px;resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:2px solid #a9822f;outline-offset:1px}
+.cform button{justify-self:end;font:inherit;font-weight:600;color:#f3eee6;background:#262220;border:0;border-radius:99px;padding:8px 22px;cursor:pointer}
+.cform button:hover{background:#6e4f0e}
+
+.back{display:block;width:max-content;margin:34px auto 0;padding:8px 22px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.back:hover,.back:focus-visible{background:var(--ink);color:#f3eee6;outline:none}
+
+@media (max-width:800px){
+  .bg{width:100vw;-webkit-mask-image:none;mask-image:none}
+  .frame{left:50%;transform:translateX(-50%)}
+  .bg::after{content:"";position:absolute;inset:0;z-index:3;background:rgba(236,231,223,.5)}
+  main{max-width:none;padding:28px 14px 70px}
+}
+@media (prefers-reduced-motion:reduce){.card,.js .card:not(.in){transition:none;transform:none;opacity:1}.like[aria-pressed="true"] svg{animation:none}}
+</style>
+<script src="header.js" defer></script>
+</head>
+<body>
+<div class="bg" role="img" aria-label="سیم و کابل در رنگ‌ها و انواع مختلف">
+  <div class="frame">
+    <img src="cables-bg.jpg" alt="">
+    <div class="spot" style="--x:23.2%;--y:33.7%;--s:14%"></div>
+    <div class="spot" style="--x:50.5%;--y:32.9%;--s:12%"></div>
+    <div class="spot" style="--x:76.6%;--y:32.2%;--s:12%"></div>
+    <div class="spot" style="--x:53.0%;--y:43.6%;--s:16%"></div>
+    <div class="spot" style="--x:73.8%;--y:56.7%;--s:13%"></div>
+    <div class="spot" style="--x:52.4%;--y:60.0%;--s:12%"></div>
+    <div class="spot" style="--x:22.3%;--y:78.7%;--s:15%"></div>
+  </div>
+</div>
+
+<main>
+  <div class="top">
+    <h1>سیم و کابل</h1>
+    <p>اگر کالایی را پسندیدید قلبش را بزنید و نظرتان را زیرش بنویسید.</p>
+  </div>
+
+  <div class="feed">
+    <article class="card" data-id="trio">
+      <div class="c-head">
+        <span class="c-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <div><b>نام فروشگاه</b><small>سیم و کابل</small></div>
+      </div>
+      <div class="c-img" role="img" aria-label="سیم افشان تک‌رشته (قرمز، آبی، زرد-سبز)" style="--l:9.04;--t:11.30;--w:81.98;--h:24.41;--ar:2.519"></div>
+      <div class="c-text">
+        <h2>سیم افشان تک‌رشته (قرمز، آبی، زرد-سبز)</h2>
+        <p>سیم مسی افشان و انعطاف‌پذیر با روکش PVC، مناسب سیم‌کشی ساختمان و تابلو برق. رنگ زرد-سبز مخصوص سیم ارت است.</p>
+      </div>
+      <div class="c-bar">
+        <button class="btn like" type="button" aria-pressed="false" aria-label="پسندیدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.4-3.4 6.5-8.6 11.2L12 21z"/></svg><span class="n">۰</span></button>
+        <button class="btn cmt" type="button" aria-expanded="false" aria-label="نظرات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span class="n">۰</span></button>
+      </div>
+      <div class="c-comments" hidden>
+        <ul class="list"></ul>
+        <form class="cform">
+          <input class="nm" type="text" maxlength="30" placeholder="نام شما (اختیاری)" aria-label="نام">
+          <textarea class="tx" maxlength="300" rows="2" placeholder="نظرتان درباره‌ی این کالا..." aria-label="نظر" required></textarea>
+          <button type="submit">ارسال نظر</button>
+        </form>
+      </div>
+    </article>
+    <article class="card" data-id="black">
+      <div class="c-head">
+        <span class="c-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <div><b>نام فروشگاه</b><small>سیم و کابل</small></div>
+      </div>
+      <div class="c-img" role="img" aria-label="کابل افشان چندرشته (روکش مشکی)" style="--l:0.00;--t:35.71;--w:57.87;--h:17.18;--ar:2.526"></div>
+      <div class="c-text">
+        <h2>کابل افشان چندرشته (روکش مشکی)</h2>
+        <p>کابل چندرشته با هادی‌های مسی رنگی و روکش محکم، مناسب اتصال لوازم پرمصرف و کارهای سبک صنعتی.</p>
+      </div>
+      <div class="c-bar">
+        <button class="btn like" type="button" aria-pressed="false" aria-label="پسندیدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.4-3.4 6.5-8.6 11.2L12 21z"/></svg><span class="n">۰</span></button>
+        <button class="btn cmt" type="button" aria-expanded="false" aria-label="نظرات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span class="n">۰</span></button>
+      </div>
+      <div class="c-comments" hidden>
+        <ul class="list"></ul>
+        <form class="cform">
+          <input class="nm" type="text" maxlength="30" placeholder="نام شما (اختیاری)" aria-label="نام">
+          <textarea class="tx" maxlength="300" rows="2" placeholder="نظرتان درباره‌ی این کالا..." aria-label="نظر" required></textarea>
+          <button type="submit">ارسال نظر</button>
+        </form>
+      </div>
+    </article>
+    <article class="card" data-id="white">
+      <div class="c-head">
+        <span class="c-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <div><b>نام فروشگاه</b><small>سیم و کابل</small></div>
+      </div>
+      <div class="c-img" role="img" aria-label="سیم تخت دوخط (سفید)" style="--l:60.28;--t:34.81;--w:32.55;--h:24.41;--ar:1.000"></div>
+      <div class="c-text">
+        <h2>سیم تخت دوخط (سفید)</h2>
+        <p>سیم دورشته‌ی چسبیده با روکش سفید، مناسب روشنایی، لوستر و سیم‌کشی‌های سبک.</p>
+      </div>
+      <div class="c-bar">
+        <button class="btn like" type="button" aria-pressed="false" aria-label="پسندیدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.4-3.4 6.5-8.6 11.2L12 21z"/></svg><span class="n">۰</span></button>
+        <button class="btn cmt" type="button" aria-expanded="false" aria-label="نظرات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span class="n">۰</span></button>
+      </div>
+      <div class="c-comments" hidden>
+        <ul class="list"></ul>
+        <form class="cform">
+          <input class="nm" type="text" maxlength="30" placeholder="نام شما (اختیاری)" aria-label="نام">
+          <textarea class="tx" maxlength="300" rows="2" placeholder="نظرتان درباره‌ی این کالا..." aria-label="نظر" required></textarea>
+          <button type="submit">ارسال نظر</button>
+        </form>
+      </div>
+    </article>
+    <article class="card" data-id="coax">
+      <div class="c-head">
+        <span class="c-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <div><b>نام فروشگاه</b><small>سیم و کابل</small></div>
+      </div>
+      <div class="c-img" role="img" aria-label="کابل هم‌محور (آنتن)" style="--l:0.00;--t:51.54;--w:57.87;--h:17.18;--ar:2.526"></div>
+      <div class="c-text">
+        <h2>کابل هم‌محور (آنتن)</h2>
+        <p>کابل هم‌محور با شیلد مسی بافته و فویل آلومینیومی برای انتقال سیگنال آنتن و تصویر با نویز کم.</p>
+      </div>
+      <div class="c-bar">
+        <button class="btn like" type="button" aria-pressed="false" aria-label="پسندیدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.4-3.4 6.5-8.6 11.2L12 21z"/></svg><span class="n">۰</span></button>
+        <button class="btn cmt" type="button" aria-expanded="false" aria-label="نظرات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span class="n">۰</span></button>
+      </div>
+      <div class="c-comments" hidden>
+        <ul class="list"></ul>
+        <form class="cform">
+          <input class="nm" type="text" maxlength="30" placeholder="نام شما (اختیاری)" aria-label="نام">
+          <textarea class="tx" maxlength="300" rows="2" placeholder="نظرتان درباره‌ی این کالا..." aria-label="نظر" required></textarea>
+          <button type="submit">ارسال نظر</button>
+        </form>
+      </div>
+    </article>
+    <article class="card" data-id="spool">
+      <div class="c-head">
+        <span class="c-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <div><b>نام فروشگاه</b><small>سیم و کابل</small></div>
+      </div>
+      <div class="c-img" role="img" aria-label="سیم مفتول مسی (قرقره‌ای)" style="--l:9.04;--t:70.52;--w:28.33;--h:21.25;--ar:1.000"></div>
+      <div class="c-text">
+        <h2>سیم مفتول مسی (قرقره‌ای)</h2>
+        <p>مفتول مسی روی قرقره‌ی چوبی، مناسب سیم‌پیچی، ارتینگ و ساخت مدارهای الکتریکی.</p>
+      </div>
+      <div class="c-bar">
+        <button class="btn like" type="button" aria-pressed="false" aria-label="پسندیدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.4-3.4 6.5-8.6 11.2L12 21z"/></svg><span class="n">۰</span></button>
+        <button class="btn cmt" type="button" aria-expanded="false" aria-label="نظرات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span class="n">۰</span></button>
+      </div>
+      <div class="c-comments" hidden>
+        <ul class="list"></ul>
+        <form class="cform">
+          <input class="nm" type="text" maxlength="30" placeholder="نام شما (اختیاری)" aria-label="نام">
+          <textarea class="tx" maxlength="300" rows="2" placeholder="نظرتان درباره‌ی این کالا..." aria-label="نظر" required></textarea>
+          <button type="submit">ارسال نظر</button>
+        </form>
+      </div>
+    </article>
+    <article class="card" data-id="twist">
+      <div class="c-head">
+        <span class="c-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+        <div><b>نام فروشگاه</b><small>سیم و کابل</small></div>
+      </div>
+      <div class="c-img" role="img" aria-label="سیم تابیده (دورشته‌ی بافته)" style="--l:36.17;--t:67.81;--w:31.34;--h:23.51;--ar:1.000"></div>
+      <div class="c-text">
+        <h2>سیم تابیده (دورشته‌ی بافته)</h2>
+        <p>سیم دورشته‌ی بافته‌شده با ظاهر کلاسیک، مناسب روشنایی تزئینی و سیم‌کشی روکار.</p>
+      </div>
+      <div class="c-bar">
+        <button class="btn like" type="button" aria-pressed="false" aria-label="پسندیدن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.4-3.4 6.5-8.6 11.2L12 21z"/></svg><span class="n">۰</span></button>
+        <button class="btn cmt" type="button" aria-expanded="false" aria-label="نظرات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span class="n">۰</span></button>
+      </div>
+      <div class="c-comments" hidden>
+        <ul class="list"></ul>
+        <form class="cform">
+          <input class="nm" type="text" maxlength="30" placeholder="نام شما (اختیاری)" aria-label="نام">
+          <textarea class="tx" maxlength="300" rows="2" placeholder="نظرتان درباره‌ی این کالا..." aria-label="نظر" required></textarea>
+          <button type="submit">ارسال نظر</button>
+        </form>
+      </div>
+    </article>
+  </div>
+
+  <a class="back" href="index.html">بازگشت به صفحه اول</a>
+</main>
+
+<script>
+(() => {
+  const fa = n => Number(n).toLocaleString('fa-IR');
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // ---- لایک و نظر (فعلاً فقط در مرورگر خود بازدیدکننده ذخیره می‌شود) ----
+  document.querySelectorAll('.card').forEach(card => {
+    const id = card.dataset.id;
+    const like = card.querySelector('.like'), cmt = card.querySelector('.cmt'),
+          box = card.querySelector('.c-comments'), list = card.querySelector('.list'),
+          form = card.querySelector('.cform');
+
+    const paintLike = () => {
+      const on = store.get('liked:' + id, false);
+      like.setAttribute('aria-pressed', on);
+      like.querySelector('.n').textContent = fa(on ? 1 : 0);
+    };
+    like.addEventListener('click', () => { store.set('liked:' + id, !store.get('liked:' + id, false)); paintLike(); });
+    paintLike();
+
+    const paintComments = () => {
+      const items = store.get('comments:' + id, []);
+      cmt.querySelector('.n').textContent = fa(items.length);
+      list.innerHTML = '';
+      if (!items.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'هنوز نظری ثبت نشده؛ اولین نفر باشید.'; list.appendChild(li); return; }
+      items.forEach((c, i) => {
+        const li = document.createElement('li');
+        const b = document.createElement('b'), s = document.createElement('small'), p = document.createElement('p'), x = document.createElement('button');
+        b.textContent = c.n || 'بازدیدکننده';
+        s.textContent = new Date(c.d).toLocaleDateString('fa-IR');
+        p.textContent = c.t;
+        x.type = 'button'; x.textContent = 'حذف';
+        x.addEventListener('click', () => { items.splice(i, 1); store.set('comments:' + id, items); paintComments(); });
+        li.append(x, b, s, p);
+        list.appendChild(li);
+      });
+    };
+    cmt.addEventListener('click', () => {
+      const open = box.hidden;
+      box.hidden = !open;
+      cmt.setAttribute('aria-expanded', open);
+      if (open) card.querySelector('.tx').focus();
+    });
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const t = form.querySelector('.tx').value.trim();
+      if (!t) return;
+      const items = store.get('comments:' + id, []);
+      items.push({ n: form.querySelector('.nm').value.trim(), t, d: Date.now() });
+      store.set('comments:' + id, items);
+      form.reset();
+      paintComments();
+    });
+    paintComments();
+  });
+
+  // ---- ظاهر شدن کارت‌ها هنگام اسکرول ----
+  const cards = [...document.querySelectorAll('.card')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    cards.forEach(c => io.observe(c));
+  } else cards.forEach(c => c.classList.add('in'));
+
+  // ---- انیمیشن پس‌زمینه: درخشش سر سیم‌های مسی ----
+  const spots = [...document.querySelectorAll('.spot')];
+  spots.forEach(s => s.insertAdjacentHTML('beforeend', '<i></i>'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cur = spots.map(() => 0);
+  let t = 0, e = 0, lastY = scrollY, touchY = 0;
+  // با هر اسکرول یا لمس، یک موج نور از سر سیمی به سیم بعدی می‌دود؛ با ایستادن، آرام می‌شود
+  const add = d => { t += d * 0.004; e = Math.min(1, e + Math.abs(d) * 0.004); };
+  addEventListener('wheel', ev => add(ev.deltaY), { passive: true });
+  addEventListener('scroll', () => { add(scrollY - lastY); lastY = scrollY; }, { passive: true });
+  addEventListener('touchstart', ev => { touchY = ev.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', ev => { const y = ev.touches[0].clientY; add(touchY - y); touchY = y; }, { passive: true });
+
+  (function loop(now) {
+    e *= 0.97;
+    spots.forEach((s, i) => {
+      if (now < i * 200) return;                                   // روشن شدن یکی‌یکی هنگام باز شدن صفحه
+      const pulse = 0.5 + 0.5 * Math.sin(t * 4 - i * 1.1);
+      const target = 0.4 + 0.6 * e * pulse;
+      cur[i] += (target - cur[i]) * 0.1;
+      const v = cur[i] * (0.9 + 0.1 * Math.sin(now / 1000 + i * 2)); // نفس‌کشیدن آرام نور
+      s.style.setProperty('--on', v.toFixed(3));
+    });
+    requestAnimationFrame(loop);
+  })(0);
+})();
+</script>
+</body>
 </html>
