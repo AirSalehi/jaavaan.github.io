@@ -7,7 +7,7 @@
 <style>
 html,body{margin:0;height:100%;background:#e4dfd7}
 body{display:flex;align-items:center;justify-content:center;min-height:100vh}
-.stage{position:relative;width:min(100vw,calc(100vh * 2576 / 1449));line-height:0}
+.stage{position:relative;width:min(100vw,calc((100vh - 64px) * 2576 / 1449));line-height:0}
 .stage img{width:100%;height:auto;display:block}
 .hit{position:absolute;inset:0;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
@@ -16,6 +16,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .hit:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){.glow{transition:none}}
 </style>
+<script src="header.js" defer></script>
 </head>
 <body>
 <main class="stage">
